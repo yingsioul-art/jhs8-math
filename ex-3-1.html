@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3-1 提公因式與乘法公式 · 段考題 · 八上（第三冊）</title>
+<style>
+:root{--paper:#f7f8f5;--ink:#20261f;--ink2:#525c50;--line:#d8ded4;--accent:#4338ca;
+ --ok:#1f7a4d;--no:#b3402f;--warm:#b5762a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:16px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:26px 20px 90px}
+a.back{display:inline-block;color:var(--ink2);text-decoration:none;font-size:14px}
+a.back:hover{color:var(--accent)}
+header{text-align:center;padding:12px 0 4px}
+.kick{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:700}
+h1{font-size:25px;margin:.25em 0 .3em;line-height:1.5}
+.sub{color:var(--ink2);font-size:14.5px}
+.sub b{color:var(--ink)}
+.bar{position:sticky;top:0;z-index:9;background:rgba(247,248,245,.94);backdrop-filter:blur(6px);
+ border-bottom:1px solid var(--line);margin:18px -20px 0;padding:9px 20px;display:flex;
+ align-items:center;gap:12px;font-size:14px}
+.bar .tr{flex:1;height:8px;background:#e9ece6;border-radius:99px;overflow:hidden}
+.bar .fl{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .4s}
+.bar b{color:var(--accent);font-variant-numeric:tabular-nums}
+.tiny{font:inherit;font-size:13.5px;cursor:pointer;background:#fff;border:1px solid var(--line);
+ border-radius:8px;padding:6px 14px;color:var(--ink2);text-decoration:none;display:inline-block}
+.tiny:hover{border-color:var(--accent);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:22px}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);
+ border-radius:13px;padding:15px 17px;transition:.14s}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 5px 16px rgba(0,0,0,.06)}
+a.card .cn{font-size:16.5px;font-weight:700;line-height:1.5}
+a.card .cp{font-size:12.5px;color:#fff;background:var(--accent);border-radius:99px;padding:2px 10px;
+ display:inline-block;margin-top:7px}
+a.card .cm{font-size:13px;color:var(--ink2);margin-top:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+a.card .pr{flex:1;min-width:72px;height:6px;background:#e9ece6;border-radius:99px;overflow:hidden}
+a.card .pr i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px}
+a.card .dn{color:var(--ok);font-weight:700}
+.q{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;margin:14px 0}
+.qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin-bottom:8px}
+.qn{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;font-size:13px;
+ font-weight:700;color:#fff;background:var(--ink2);border-radius:99px}
+.badge{font-size:11.5px;border:1px solid var(--line);border-radius:99px;padding:1px 9px}
+.badge.un{border-color:#e8d5b0;background:#fdf6ea;color:#8a5717}
+.shot{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:9px;
+ background:#fff;padding:6px}
+/* 所有裁圖用同一比例（--w＝相對整頁寬的百分比），字才不會一題大一題小；手機上整頁寬折合 660px，可左右滑 */
+.shot img{display:block;height:auto;width:calc(var(--w) * 1%);max-width:none}
+@media(max-width:640px){.shot img{width:calc(var(--w) * 6.6px)}}
+.shot.wide img{width:calc(var(--w) * 12px)}
+.tools{display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.opts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.opt{font:inherit;font-size:15px;font-weight:700;cursor:pointer;background:#fbfbf9;border:1.5px solid var(--line);
+ border-radius:9px;padding:7px 0;width:64px;text-align:center;transition:.12s}
+.opt:hover:not(.done){border-color:var(--accent);background:#fff}
+.opt.done{cursor:default}
+.opt.right{border-color:var(--ok);background:#f0f8f3;color:var(--ok)}
+.opt.wrong{border-color:var(--no);background:#fdf2f0;color:var(--no)}
+.reveal{font:inherit;font-size:14.5px;cursor:pointer;background:#fff;border:1.5px solid var(--accent);
+ color:var(--accent);border-radius:9px;padding:7px 16px;margin-top:10px}
+.reveal:disabled{opacity:.45;cursor:default}
+.ans{display:none;margin-top:10px;font-size:15.5px}
+.ans.on{display:block;animation:up .3s ease}
+.ans .a{font-size:19px;font-weight:700;color:var(--accent)}
+.ans .a .fr,.why .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+ line-height:1.15;font-size:.85em;margin:0 2px}
+/* 用 > 只選分子分母本身，分子裡的根號 span 才不會被加上分數線（11/28） */
+.ans .a .fr>span:first-child,.why .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.ans .a .fr>span:last-child,.why .fr>span:last-child{padding:0 3px}
+.self{display:flex;gap:8px;margin-top:8px;align-items:center;font-size:14px;color:var(--ink2);flex-wrap:wrap}
+.self button{font:inherit;font-size:14px;cursor:pointer;border:1.5px solid var(--line);background:#fff;
+ border-radius:9px;padding:5px 14px}
+.self button.ok.on{border-color:var(--ok);background:#f0f8f3;color:var(--ok)}
+.self button.ng.on{border-color:var(--no);background:#fdf2f0;color:var(--no)}
+.fb{font-size:14px;margin-top:8px;display:none}
+.fb.on{display:block}
+.fb.y{color:var(--ok)}.fb.n{color:var(--no)}
+.why{display:none;margin-top:10px;background:#fdf6ea;border:1px solid #e8d5b0;border-radius:11px;
+ padding:11px 15px;font-size:14.5px;line-height:1.8}
+.why.on{display:block;animation:up .3s ease}
+.why sup{font-size:.7em}
+.ans .a sup{font-size:.65em}
+@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.note{background:#fdf6ea;border:1px solid #e8d5b0;border-radius:13px;padding:16px 19px;margin:26px 0 0;font-size:14.5px}
+.note h3{margin:.1em 0 .45em;font-size:16px;color:#8a5717}
+.note p{margin:.35em 0}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.secline{font-size:13.5px;color:var(--ink2);margin:22px 0 -4px;letter-spacing:.06em}
+footer{text-align:center;color:var(--ink2);font-size:13px;margin-top:40px;line-height:1.9}
+@media(max-width:520px){.wrap{padding:14px 13px 70px}h1{font-size:21px}.grid{grid-template-columns:1fr}}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;
+ padding:10px 0 12px;margin:0 0 6px;border-bottom:1px solid rgba(0,0,0,.08);font-size:13.5px;scrollbar-width:none}
+.sitenav::-webkit-scrollbar{display:none}
+.sitenav a{flex:0 0 auto;text-decoration:none;color:#4b5563;background:#fff;border:1px solid rgba(0,0,0,.12);
+ border-radius:99px;padding:4px 12px;line-height:1.6;white-space:nowrap}
+.sitenav a:hover{border-color:#5b4bdb;color:#5b4bdb}
+.sitenav a.home{font-weight:700;color:#5b4bdb;border-color:#5b4bdb;background:#fff}
+.sitenav a.now{background:#5b4bdb;color:#fff;border-color:#5b4bdb;font-weight:700}
+.sitenav .sep{flex:0 0 auto;color:#9ca3af;padding:0 2px}
+.sitenav-b{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:34px 0 8px}
+.sitenav-b a{text-decoration:none;color:#374151;background:#fff;border:1px solid rgba(0,0,0,.14);border-radius:12px;
+ padding:12px 14px;line-height:1.5;font-size:14.5px;display:flex;flex-direction:column;justify-content:center}
+.sitenav-b a:hover{border-color:#5b4bdb;color:#5b4bdb}
+.sitenav-b a small{font-size:11.5px;color:#9ca3af;letter-spacing:.08em}
+.sitenav-b a.next{text-align:left}
+.sitenav-b a.homeb{justify-content:center;text-align:center;font-weight:700;color:#5b4bdb;border-color:#5b4bdb}
+.sitenav-b span{display:block}
+@media(max-width:640px){.sitenav{flex-wrap:wrap;overflow:visible;gap:6px 5px;font-size:13px}.sitenav a{padding:3px 10px}}
+@media(max-width:520px){.sitenav-b{grid-template-columns:1fr 1fr}.sitenav-b a.homeb{grid-column:1/-1;order:-1}}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+
+<!-- SITENAV:top 由 _add_site_nav.py 產生，勿手改 -->
+<nav class="sitenav" aria-label="站內導覽"><a class="home" href="index.html">八年級數學自學站</a><span class="sep">·</span><a class="" href="multiply.html">1-1 乘法公式</a><a class="" href="polynomial.html">1-2 多項式加減</a><a class="" href="division.html">1-3 多項式乘除</a><a class="" href="sqrt.html">2-1 平方根</a><a class="" href="radical.html">2-2 根式運算</a><a class="" href="pythag.html">2-3 畢氏定理</a><a class="" href="factor.html">3-1 提公因式與乘法公式</a><a class="" href="cross.html">3-2 十字交乘法</a><a class="" href="quadfactor.html">4-1 因式分解解方程式</a><a class="" href="quadformula.html">4-2 配方法與公式解</a><a class="" href="quadapply.html">4-3 應用問題</a><span class="sep">·</span><a class="" href="drill.html">計算熟練</a><span class="sep">·</span><a class="" href="delib.html">刻意練習</a><span class="sep">·</span><a class="now" href="exam-sections.html">段考・照節次練</a><a class="" href="exam.html">段考・整卷模擬</a></nav>
+<!-- /SITENAV:top -->
+
+<a class="back" href="exam-sections.html">← 回節次目錄</a>
+
+<header>
+  <div class="kick">照課本節次練段考　·　課本 p.118–133</div>
+  <h1>3-1 提公因式與乘法公式</h1>
+  <div class="sub">這一節有 <b>17</b> 題（三個學年的第二次段考）　·　先看完課本這一節，<a href="factor.html" style="color:var(--accent)">教材在這裡</a></div>
+</header>
+<div style="text-align:center;margin-top:12px"><a class="tiny" href="exam/pdf/ex-3-1.pdf" target="_blank" rel="noopener">📄 下載題目卷 PDF（橫式 A4 列印・附本節公式・不含答案）</a></div>
+
+<div class="bar">
+  <span>本節進度</span><div class="tr"><div class="fl" id="pf"></div></div>
+  <span><b id="pd">0</b> / 17 題</span>
+  <button class="tiny" id="rst">清除本節</button>
+</div>
+
+<div class="q" id="g8-112-2-s1q4" data-typ="F" data-ans=""><div class="qh"><span class="qn">1</span><span>112 學年第 2 次段考　·　基礎題 第 4 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-112-2_s1q4.png" alt="原卷第 4 題" loading="lazy" style="--w:75.8"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">B、D</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div><div class="why">A＝B×C 時，B、C 是 A 的因式，A 是 B、C 的倍式。(A)(C) 說反了。</div></div><div class="q" id="g8-112-2-s1q5" data-typ="F" data-ans=""><div class="qh"><span class="qn">2</span><span>112 學年第 2 次段考　·　基礎題 第 5 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-112-2_s1q5.png" alt="原卷第 5 題" loading="lazy" style="--w:91.0"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">A</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div><div class="why">兩式都有 (x＋2)。</div></div><div class="q" id="g8-112-2-s2q5" data-typ="C" data-ans="B"><div class="qh"><span class="qn">3</span><span>112 學年第 2 次段考　·　選擇題 第 5 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-112-2_s2q5.png" alt="原卷第 5 題" loading="lazy" style="--w:80.0"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><div class="opts"><button class="opt" data-k="A">A</button><button class="opt" data-k="B">B</button><button class="opt" data-k="C">C</button><button class="opt" data-k="D">D</button></div><div class="fb"></div><div class="why">乘開：2x<sup>2</sup>＋bx−2ax−ab，一次項係數 b−2a。</div></div><div class="q" id="g8-112-2-s2q6" data-typ="C" data-ans="C"><div class="qh"><span class="qn">4</span><span>112 學年第 2 次段考　·　選擇題 第 6 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-112-2_s2q6.png" alt="原卷第 6 題" loading="lazy" style="--w:58.5"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><div class="opts"><button class="opt" data-k="A">A</button><button class="opt" data-k="B">B</button><button class="opt" data-k="C">C</button><button class="opt" data-k="D">D</button></div><div class="fb"></div><div class="why">(A) 平方差是 (3x＋4)(3x−4)；(B) 中間項應是 −8x；(D) 應是 (7x−4)<sup>2</sup>。</div></div><div class="q" id="g8-112-2-s2q7" data-typ="C" data-ans="B"><div class="qh"><span class="qn">5</span><span>112 學年第 2 次段考　·　選擇題 第 7 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-112-2_s2q7.png" alt="原卷第 7 題" loading="lazy" style="--w:98.5"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><div class="opts"><button class="opt" data-k="A">A</button><button class="opt" data-k="B">B</button><button class="opt" data-k="C">C</button><button class="opt" data-k="D">D</button></div><div class="fb"></div><div class="why">(x＋a)(x＋b) 的常數項是 ab，不是 a＋b。</div></div><div class="q" id="g8-113-2-s1q5" data-typ="F" data-ans=""><div class="qh"><span class="qn">6</span><span>113 學年第 2 次段考　·　基礎填充題 第 5 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-113-2_s1q5.png" alt="原卷第 5 題" loading="lazy" style="--w:58.6"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">乙</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div></div><div class="q" id="g8-113-2-s1q6" data-typ="F" data-ans=""><div class="qh"><span class="qn">7</span><span>113 學年第 2 次段考　·　基礎填充題 第 6 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-113-2_s1q6.png" alt="原卷第 6 題" loading="lazy" style="--w:18.4"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">3x(x＋5)</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div></div><div class="q" id="g8-113-2-s1q7" data-typ="F" data-ans=""><div class="qh"><span class="qn">8</span><span>113 學年第 2 次段考　·　基礎填充題 第 7 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-113-2_s1q7.png" alt="原卷第 7 題" loading="lazy" style="--w:17.2"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">(x＋9)(x−9)</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div></div><div class="q" id="g8-113-2-s1q8" data-typ="F" data-ans=""><div class="qh"><span class="qn">9</span><span>113 學年第 2 次段考　·　基礎填充題 第 8 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-113-2_s1q8.png" alt="原卷第 8 題" loading="lazy" style="--w:20.6"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">(3x＋1)<sup>2</sup></span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div></div><div class="q" id="g8-113-2-s3q5" data-typ="F" data-ans=""><div class="qh"><span class="qn">10</span><span>113 學年第 2 次段考　·　填充題 第 5 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-113-2_s3q5.png" alt="原卷第 5 題" loading="lazy" style="--w:30.5"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">(x−6)(4x−1)</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div><div class="why">(6−x)<sup>2</sup>＝(x−6)<sup>2</sup>，提出 (x−6)：(x−6)[(3x＋5)＋(x−6)]。</div></div><div class="q" id="g8-113-2-s3q6" data-typ="F" data-ans=""><div class="qh"><span class="qn">11</span><span>113 學年第 2 次段考　·　填充題 第 6 題</span><span class="badge">官方解答</span></div><div class="shot"><img src="exam/q/g8-113-2_s3q6.png" alt="原卷第 6 題" loading="lazy" style="--w:28.2"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">4(x＋3)(5x−1)</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div><div class="why">[2(3x＋1)]<sup>2</sup>−[4(x−1)]<sup>2</sup>，平方差：(2x＋6)(10x−2)。</div></div><div class="q" id="g8-114-2-s1q3" data-typ="F" data-ans=""><div class="qh"><span class="qn">12</span><span>114 學年第 2 次段考　·　基礎題 第 3 題</span><span class="badge un">非官方・本站自解</span></div><div class="shot"><img src="exam/q/g8-114-2_s1q3.png" alt="原卷第 3 題" loading="lazy" style="--w:29.5"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">2x(2x＋5)</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div></div><div class="q" id="g8-114-2-s1q4" data-typ="F" data-ans=""><div class="qh"><span class="qn">13</span><span>114 學年第 2 次段考　·　基礎題 第 4 題</span><span class="badge un">非官方・本站自解</span></div><div class="shot"><img src="exam/q/g8-114-2_s1q4.png" alt="原卷第 4 題" loading="lazy" style="--w:29.1"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">(7x＋9)(7x−9)</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div></div><div class="q" id="g8-114-2-s2q13" data-typ="F" data-ans=""><div class="qh"><span class="qn">14</span><span>114 學年第 2 次段考　·　填充題 第 13 題</span><span class="badge un">非官方・本站自解</span></div><div class="shot"><img src="exam/q/g8-114-2_s2q13.png" alt="原卷第 13 題" loading="lazy" style="--w:21.5"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">(13x−2)<sup>2</sup></span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div><div class="why">(13x)<sup>2</sup>−2×13x×2＋2<sup>2</sup>。</div></div><div class="q" id="g8-114-2-s2q14" data-typ="F" data-ans=""><div class="qh"><span class="qn">15</span><span>114 學年第 2 次段考　·　填充題 第 14 題</span><span class="badge un">非官方・本站自解</span></div><div class="shot"><img src="exam/q/g8-114-2_s2q14.png" alt="原卷第 14 題" loading="lazy" style="--w:22.6"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">(x＋3)(3x＋10)</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div><div class="why">提出 (x＋3)：(x＋3)[3(x＋3)＋1]。</div></div><div class="q" id="g8-114-2-s2q16" data-typ="F" data-ans=""><div class="qh"><span class="qn">16</span><span>114 學年第 2 次段考　·　填充題 第 16 題</span><span class="badge un">非官方・本站自解</span></div><div class="shot"><img src="exam/q/g8-114-2_s2q16.png" alt="原卷第 16 題" loading="lazy" style="--w:29.6"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><button class="reveal">看答案</button><div class="ans"><span class="a">2(x−3)(x−6)</span><div class="self">自己對一下：<button class="ok" data-m="ok">我答對了</button><button class="ng" data-m="ng">我答錯了</button></div></div><div class="why">−(x−7)(3−x)＝(x−7)(x−3)，提出 (x−3)：(x−3)(2x−12)。</div></div><div class="q" id="g8-114-2-s3q23" data-typ="C" data-ans="A"><div class="qh"><span class="qn">17</span><span>114 學年第 2 次段考　·　選擇題 第 23 題</span><span class="badge un">非官方・本站自解</span></div><div class="shot"><img src="exam/q/g8-114-2_s3q23.png" alt="原卷第 23 題" loading="lazy" style="--w:77.8"></div><div class="tools"><button class="tiny zoom">放大</button><span style="font-size:12.5px;color:#8a8378">看不清楚可以放大，或左右滑動</span></div><div class="opts"><button class="opt" data-k="A">A</button><button class="opt" data-k="B">B</button><button class="opt" data-k="C">C</button><button class="opt" data-k="D">D</button></div><div class="fb"></div><div class="why">對的：甲、乙、丁。丙：應為 (x−6)(x＋1)；戊：除以 2x−1 餘 −8；己：b 也可以是 −5。</div></div>
+
+<div class="nav2"><a class="tiny" href="ex-2-3.html">← 2-3 畢氏定理</a><a class="tiny" href="ex-3-2.html">3-2 十字交乘法 →</a></div>
+<div style="text-align:center;margin-top:22px"><a class="back" href="exam-sections.html">← 回節次目錄</a></div>
+
+<!-- SITENAV:bottom 由 _add_site_nav.py 產生，勿手改 -->
+<div class="sitenav-b"><a class="prev" href="ex-2-3.html"><small>← 上一頁</small><span>段考 2-3</span></a><a class="homeb" href="index.html">回八年級首頁</a><a class="next" href="ex-3-2.html"><small>下一頁 →</small><span>段考 3-2</span></a></div>
+<!-- /SITENAV:bottom -->
+
+<footer>段考試題取自新北市立丹鳳高級中學 112–114 學年度八年級第一、二次段考數學科試卷（原卷裁圖）<br>依課本節次重新歸類　·　僅供個人學習、非商業使用</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="jhs8math-exam-v1", st={};
+try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){st={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var TOTAL=17;
+function prog(){
+  var n=0; document.querySelectorAll(".q").forEach(function(b){ if(st[b.id]) n++; });
+  var pd=document.getElementById("pd"); if(pd) pd.textContent=n;
+  var pf=document.getElementById("pf"); if(pf) pf.style.width=(TOTAL?n/TOTAL*100:0)+"%";
+}
+function paintChoice(box,pick){
+  var ans=box.dataset.ans, fb=box.querySelector(".fb");
+  box.querySelectorAll(".opt").forEach(function(b){
+    b.classList.add("done");
+    if(b.dataset.k===ans) b.classList.add("right");
+    if(b.dataset.k===pick && pick!==ans) b.classList.add("wrong");
+  });
+  fb.className="fb on "+(pick===ans?"y":"n");
+  fb.textContent = pick===ans ? "答對了" : ("答案是 "+ans+"　·　你選的是 "+pick);
+  var why=box.querySelector(".why"); if(why) why.classList.add("on");
+}
+function paintFill(box,mark){
+  box.querySelector(".ans").classList.add("on");
+  var why=box.querySelector(".why"); if(why) why.classList.add("on");
+  var rv=box.querySelector(".reveal"); if(rv) rv.disabled=true;
+  box.querySelectorAll(".self button").forEach(function(b){
+    b.classList.toggle("on", b.dataset.m===mark);
+  });
+}
+document.querySelectorAll(".q").forEach(function(box){
+  box.querySelectorAll(".opt").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(box.dataset.locked) return;
+      box.dataset.locked="1"; st[box.id]=b.dataset.k; save(); paintChoice(box,b.dataset.k); prog();
+    });
+  });
+  var rv=box.querySelector(".reveal");
+  if(rv) rv.addEventListener("click",function(){ paintFill(box,""); });
+  box.querySelectorAll(".self button").forEach(function(b){
+    b.addEventListener("click",function(){
+      st[box.id]=b.dataset.m; save(); paintFill(box,b.dataset.m); prog();
+    });
+  });
+  var zb=box.querySelector(".zoom");
+  if(zb) zb.addEventListener("click",function(){
+    var s=box.querySelector(".shot"); s.classList.toggle("wide");
+    zb.textContent = s.classList.contains("wide") ? "縮小" : "放大";
+  });
+  if(st[box.id]){
+    if(box.dataset.typ==="C"){ box.dataset.locked="1"; paintChoice(box,st[box.id]); }
+    else paintFill(box,st[box.id]);
+  }
+});
+prog();
+var rst=document.getElementById("rst");
+if(rst) rst.addEventListener("click",function(){
+  document.querySelectorAll(".q").forEach(function(b){ delete st[b.id]; });
+  save(); location.reload();
+});
+})();
+</script>
+<!--STEPPLAY-->
+<script>
+/* stepplay.js — 國中學習站共用「一步一步看」解說播放器（2026-10-24）
+ * 原始檔：D:\Zettelkasten\20_教學\_共用\stepplay.js。各站產生器 build 時把整支內嵌進網頁，🔴 改這支、不要改產出的 html。
+ *
+ * 做法：把一段解析 HTML 依「換行、＝、→、，。；：」切成好幾步（標籤不拆，根號、分數、SVG 跟著所在的步出現），
+ * 一次亮一步，新出現的那步有淡入＋螢光底；下方有 上一步／下一步／自動播放／全部顯示。
+ *
+ * 用法：
+ *   StepPlay.mount(el, html)          把 html 放進 el 並做成播放器
+ *   StepPlay.enhance(el)              把 el 現有內容做成播放器（已做過就重來一次）
+ *   StepPlay.watch("選擇器, 選擇器")   之後這些元素一出現或內容一換，就自動做成播放器（給手寫頁、各站引擎用）
+ *   在元素加 class="sp-skip" 或 data-sp="off" 就不切步。
+ */
+(function (root) {
+  "use strict";
+  if (root.StepPlay) return;
+
+  var CSS =
+    ".sp-u,.sp-e{transition:opacity .25s}" +
+    ".sp-off{display:none!important}" +
+    ".sp-new{animation:spIn .55s ease-out both;border-radius:4px}" +
+    "@keyframes spIn{0%{opacity:0;transform:translateY(6px);background:rgba(255,214,10,.55)}" +
+    "60%{opacity:1;transform:none;background:rgba(255,214,10,.45)}100%{opacity:1;background:transparent}}" +
+    ".sp-u{display:inline}" +
+    ".sp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 2px;font-size:14px}" +
+    ".sp-bar button{font:inherit;font-size:14px;padding:5px 11px;border-radius:999px;border:1px solid rgba(0,0,0,.18);" +
+    "background:#fff;color:#1f2937;cursor:pointer;line-height:1.3}" +
+    ".sp-bar button:disabled{opacity:.4;cursor:default}" +
+    ".sp-bar .sp-next{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}" +
+    ".sp-bar .sp-cnt{color:#6b7280;margin-left:auto;font-variant-numeric:tabular-nums}" +
+    ".sp-bar .sp-dots{display:inline-flex;gap:3px}" +
+    ".sp-bar .sp-dots i{width:7px;height:7px;border-radius:50%;background:#d1d5db;display:inline-block}" +
+    ".sp-bar .sp-dots i.on{background:#2563eb}" +
+    "@media (prefers-color-scheme:dark){.sp-bar button{background:#1f2937;color:#e5e7eb;border-color:#4b5563}" +
+    ".sp-bar .sp-next{background:#3b82f6;border-color:#3b82f6;color:#fff}.sp-bar .sp-cnt{color:#9ca3af}" +
+    "@keyframes spIn{0%{opacity:0;transform:translateY(6px);background:rgba(250,204,21,.35)}" +
+    "60%{opacity:1;transform:none;background:rgba(250,204,21,.28)}100%{opacity:1;background:transparent}}}" +
+    "@media (prefers-reduced-motion:reduce){.sp-new{animation:none}}";
+
+  function injectCss() {
+    if (document.getElementById("sp-css")) return;
+    var s = document.createElement("style");
+    s.id = "sp-css";
+    s.textContent = CSS;
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  // 每一步最少幾個字，太短的併到前一步（避免「＝72」單獨一步太碎時可調）
+  var MIN_CHARS = 3, MAX_STEPS = 9;
+  // 斷點：在 ＝ → ≈ ⇒ 之前斷；在 ，。；：！？ 之後斷
+  var SPLIT = /(?=[＝→≈⇒])|(?<=[，。；：！？])/;
+  // 不切開、整塊跟著出現的元素（SVG、圖、公式小圖）
+  var ATOMIC = { SVG: 1, IMG: 1, CANVAS: 1, VIDEO: 1, AUDIO: 1, INPUT: 1, BUTTON: 1, SELECT: 1 };
+
+  function splitText(t) {
+    try { return t.split(SPLIT); } catch (e) { return t.split(/(?=[＝→])/); } // 舊瀏覽器沒有 lookbehind
+  }
+
+  /* 走過 el 的所有節點，把文字切成 .sp-u，每個片段標第幾步；回傳總步數 */
+  function tag(el) {
+    var step = 0, chars = 0, started = false, units = [], needBr = false, prose = false; // prose＝這一行已經出現中文說明
+    function bump(soft, minc) { // 開新的一步（目前這步字太少就不開）；soft＝從句中切開的，要自己補換行
+      if (started && chars >= (minc || MIN_CHARS)) { step++; chars = 0; needBr = !!soft; }
+      else if (!soft) needBr = false;
+    }
+    function br() { // 每一步從新的一行開始（10/24 使用者要求）
+      needBr = false;
+      var b = document.createElement("br"); b.className = "sp-e sp-br"; b.dataset.s = step; units.push(b); return b;
+    }
+    function walk(node) {
+      var kids = Array.prototype.slice.call(node.childNodes);
+      kids.forEach(function (n) {
+        if (n.nodeType === 3) {
+          var t = n.nodeValue;
+          if (!t) return;
+          if (!t.trim()) { // 純空白：跟著前一步
+            var w = document.createElement("span"); w.className = "sp-u"; w.dataset.s = step;
+            n.parentNode.insertBefore(w, n); w.appendChild(n); units.push(w); return;
+          }
+          var parts = splitText(t), frag = document.createDocumentFragment();
+          parts.forEach(function (p, i) {
+            if (!p) return;
+            var eqHead = /^[＝→≈⇒]/.test(p);
+            // 說明句子裡的算式（這一行前面已經有中文）不在「＝」「→」拆行，整句留在同一行（10/24 使用者要求）
+            if (eqHead && prose) {
+              var last = frag.lastChild || (units.length ? units[units.length - 1] : null);
+              if (i > 0 && last && last.classList && last.classList.contains("sp-u")) { last.textContent += p; chars += p.length; return; }
+            } else if (i > 0 || eqHead) bump(true, eqHead ? 5 : 0); // 「1＋3＝4」這種短算式不拆
+            if (needBr) { frag.appendChild(br()); p = p.replace(/^\s+/, ""); if (!p) return; }
+            var s = document.createElement("span"); s.className = "sp-u"; s.dataset.s = step;
+            s.textContent = p; frag.appendChild(s); units.push(s);
+            if (/[一-鿿]/.test(p)) prose = true;
+            chars += p.replace(/\s/g, "").length; started = true;
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1) {
+          var tn = n.tagName.toUpperCase();
+          if (tn === "BR") { prose = false; bump(); n.classList.add("sp-e"); n.dataset.s = step; units.push(n); return; } // 換行跟著下一步出現
+          if (n.classList.contains("sp-bar")) return;
+          if (ATOMIC[tn] || n.classList.contains("xc") || n.classList.contains("sp-atom")) {
+            if (needBr) n.parentNode.insertBefore(br(), n);
+            n.classList.add("sp-e"); n.dataset.s = step; units.push(n); started = true; chars += 2; return;
+          }
+          var block = /^(P|DIV|LI|TR|H[1-6]|TABLE|UL|OL|BLOCKQUOTE)$/.test(tn);
+          if (block) { prose = false; bump(); }
+          walk(n);
+          if (block) bump();
+        }
+      });
+    }
+    walk(el);
+    var n = units.length ? (+units[units.length - 1].dataset.s + 1) : 0;
+    // 步數太多就等比例合併
+    if (n > MAX_STEPS) {
+      var r = n / MAX_STEPS;
+      units.forEach(function (u) { u.dataset.s = Math.floor(+u.dataset.s / r); });
+      n = MAX_STEPS;
+    }
+    // 每個元素的「出現步」＝它裡面最早的那一步（根號上的橫線、分數線才不會先跑出來）
+    var all = el.querySelectorAll("*");
+    for (var i = all.length - 1; i >= 0; i--) {
+      var e = all[i];
+      if (e.classList.contains("sp-u") || e.classList.contains("sp-e") || e.closest(".sp-bar")) continue;
+      var m = Infinity, d = e.querySelectorAll(".sp-u,.sp-e");
+      for (var j = 0; j < d.length; j++) m = Math.min(m, +d[j].dataset.s);
+      if (m !== Infinity) { e.dataset.s = m; e.classList.add("sp-w"); }
+    }
+    return n;
+  }
+
+  function show(p, k, anim) {
+    p.k = k;
+    var nodes = p.el.querySelectorAll(".sp-u,.sp-e,.sp-w");
+    for (var i = 0; i < nodes.length; i++) {
+      var x = nodes[i], s = +x.dataset.s;
+      x.classList.toggle("sp-on", s <= k);
+      x.classList.toggle("sp-off", s > k);
+      x.classList.remove("sp-new");
+      if (anim && s === k && !x.classList.contains("sp-w")) { void x.offsetWidth; x.classList.add("sp-new"); }
+    }
+    var b = p.bar;
+    b.querySelector(".sp-prev").disabled = k <= 0;
+    b.querySelector(".sp-next").disabled = k >= p.n - 1;
+    b.querySelector(".sp-all").disabled = k >= p.n - 1;
+    b.querySelector(".sp-cnt").textContent = "第 " + (k + 1) + " 步 / 共 " + p.n + " 步";
+    var dots = b.querySelectorAll(".sp-dots i");
+    for (var d = 0; d < dots.length; d++) dots[d].classList.toggle("on", d <= k);
+    if (k >= p.n - 1) stop(p);
+  }
+
+  function stop(p) {
+    if (p.timer) { clearTimeout(p.timer); p.timer = null; }
+    var a = p.bar.querySelector(".sp-auto");
+    a.textContent = p.k >= p.n - 1 ? "⟲ 重播" : "▶ 自動播放";
+  }
+  function stepLen(p, k) { // 字越多停越久
+    var t = 0, u = p.el.querySelectorAll('.sp-u[data-s="' + k + '"]');
+    for (var i = 0; i < u.length; i++) t += u[i].textContent.length;
+    return Math.min(4200, 1300 + t * 90);
+  }
+  function play(p) {
+    var a = p.bar.querySelector(".sp-auto");
+    if (p.k >= p.n - 1) show(p, 0, true);
+    a.textContent = "⏸ 暫停";
+    (function tick() {
+      p.timer = setTimeout(function () {
+        if (p.k < p.n - 1) { show(p, p.k + 1, true); if (p.k < p.n - 1) tick(); }
+      }, stepLen(p, p.k));
+    })();
+  }
+
+  function enhance(el, opts) {
+    if (!el || el.dataset.sp === "off" || el.classList.contains("sp-skip")) return null;
+    injectCss();
+    opts = opts || {};
+    el._spBusy = true;
+    if (el._sp) { // 做過一次：內容若還是切好的樣子，先還原成原本的 HTML 再切
+      if (el._sp.timer) clearTimeout(el._sp.timer);
+      if (el.querySelector(".sp-u,.sp-e")) el.innerHTML = el._spHtml;
+    }
+    el._spHtml = el.innerHTML;
+    var n = tag(el);
+    var p = { el: el, n: n, k: 0, timer: null };
+    el._sp = p;
+    if (n <= 1) { // 只有一步：不放按鈕，淡入就好
+      var bar0 = document.createElement("div"); bar0.className = "sp-bar"; bar0.style.display = "none";
+      bar0.innerHTML = '<button class="sp-prev"></button><button class="sp-next"></button><button class="sp-auto"></button><button class="sp-all"></button><span class="sp-dots"></span><span class="sp-cnt"></span>';
+      el.appendChild(bar0); p.bar = bar0; show(p, 0, true);
+      el._spBusy = false; return p;
+    }
+    var bar = document.createElement("div");
+    bar.className = "sp-bar";
+    var dots = ""; for (var i = 0; i < n; i++) dots += "<i></i>";
+    bar.innerHTML =
+      '<button type="button" class="sp-prev">◀ 上一步</button>' +
+      '<button type="button" class="sp-next">下一步 ▶</button>' +
+      '<button type="button" class="sp-auto">▶ 自動播放</button>' +
+      '<button type="button" class="sp-all">全部顯示</button>' +
+      '<span class="sp-dots">' + dots + '</span><span class="sp-cnt"></span>';
+    el.appendChild(bar);
+    p.bar = bar;
+    function on(cls, fn) { bar.querySelector(cls).addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); fn(); }); }
+    on(".sp-prev", function () { stop(p); if (p.k > 0) show(p, p.k - 1, false); });
+    on(".sp-next", function () { stop(p); if (p.k < p.n - 1) show(p, p.k + 1, true); });
+    on(".sp-all", function () { stop(p); show(p, p.n - 1, false); });
+    on(".sp-auto", function () { if (p.timer) stop(p); else play(p); });
+    show(p, 0, true);
+    if (opts.autoplay) play(p);
+    el._spVis = el.offsetParent !== null; // 記下做好時看不看得到；重新整理後已顯示的解析，第一次按下一步才不會被拉回第 1 步
+    el._spBusy = false;
+    return p;
+  }
+
+  function mount(el, html, opts) {
+    if (!el) return null;
+    el.innerHTML = html;
+    return enhance(el, opts);
+  }
+
+  /* 自動模式：選擇器命中的元素，內容一放進來（或換掉）就做成播放器；已做過且內容沒變就跳過 */
+  function watch(sel, opts) {
+    injectCss();
+    function scan(rootEl) {
+      var list = (rootEl.matches && rootEl.matches(sel)) ? [rootEl] : [];
+      if (rootEl.querySelectorAll) list = list.concat(Array.prototype.slice.call(rootEl.querySelectorAll(sel)));
+      list.forEach(function (el) {
+        if (el._spBusy || !el.textContent.trim()) return;
+        if (el._sp && el.querySelector(":scope > .sp-bar")) return; // 做過且內容沒被換掉
+        enhance(el, opts);
+      });
+    }
+    var pending = false;
+    var mo = new MutationObserver(function () {
+      if (pending) return; pending = true;
+      (root.requestAnimationFrame || setTimeout)(function () { pending = false; scan(document.body); });
+    });
+    function start() { scan(document.body); mo.observe(document.body, { childList: true, subtree: true }); }
+    if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+    // 元素從隱藏變成看得到（hidden 拿掉、加 .on/.show）時，從第 1 步重新開始
+    document.addEventListener("click", function () {
+      setTimeout(function () {
+        var els = document.querySelectorAll(sel);
+        for (var i = 0; i < els.length; i++) {
+          var e = els[i], vis = e.offsetParent !== null;
+          if (e._sp && vis && !e._spVis && e._sp.n > 1) show(e._sp, 0, true);
+          e._spVis = vis;
+        }
+      }, 30);
+    }, true);
+  }
+
+  root.StepPlay = { mount: mount, enhance: enhance, watch: watch };
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>StepPlay.watch(".why");</script>
+<!--/STEPPLAY-->
+</body>
+</html>

@@ -64,10 +64,11 @@ a.card .dn{color:var(--ok);font-weight:700}
 .ans{display:none;margin-top:10px;font-size:15.5px}
 .ans.on{display:block;animation:up .3s ease}
 .ans .a{font-size:19px;font-weight:700;color:var(--accent)}
-.ans .a .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
+.ans .a .fr,.why .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;
  line-height:1.15;font-size:.85em;margin:0 2px}
-.ans .a .fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
-.ans .a .fr span:last-child{padding:0 3px}
+/* 用 > 只選分子分母本身，分子裡的根號 span 才不會被加上分數線（11/28） */
+.ans .a .fr>span:first-child,.why .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.ans .a .fr>span:last-child,.why .fr>span:last-child{padding:0 3px}
 .self{display:flex;gap:8px;margin-top:8px;align-items:center;font-size:14px;color:var(--ink2);flex-wrap:wrap}
 .self button{font:inherit;font-size:14px;cursor:pointer;border:1.5px solid var(--line);background:#fff;
  border-radius:9px;padding:5px 14px}
@@ -144,7 +145,7 @@ footer{text-align:center;color:var(--ink2);font-size:13px;margin-top:40px;line-h
 <div class="sitenav-b"><a class="prev" href="ex-1-2.html"><small>← 上一頁</small><span>段考 1-2</span></a><a class="homeb" href="index.html">回八年級首頁</a><a class="next" href="ex-2-1.html"><small>下一頁 →</small><span>段考 2-1</span></a></div>
 <!-- /SITENAV:bottom -->
 
-<footer>段考試題取自新北市立丹鳳高級中學 112–114 學年度八年級第一次段考數學科試卷（原卷裁圖）<br>依課本節次重新歸類　·　僅供個人學習、非商業使用</footer>
+<footer>段考試題取自新北市立丹鳳高級中學 112–114 學年度八年級第一、二次段考數學科試卷（原卷裁圖）<br>依課本節次重新歸類　·　僅供個人學習、非商業使用</footer>
 </div>
 <script>
 (function(){
